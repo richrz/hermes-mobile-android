@@ -43,6 +43,22 @@ class WorkbenchEvidenceTest {
     }
 
     @Test
+    fun extractsMediaTagsAsGatewayArtifacts() {
+        val imagePath = "/home/richard/.hermes/attachments/session/contact-sheet.png"
+        val svgPath = "/home/richard/.hermes/attachments/session/design.svg"
+        val text = """
+            Review files:
+            MEDIA: $imagePath
+            MEDIA:$svgPath
+        """.trimIndent()
+
+        val evidence = extractWorkbenchEvidence(text)
+
+        assertEquals(listOf(imagePath, svgPath), evidence.previews)
+        assertEquals(listOf(imagePath, svgPath), evidence.filePaths)
+    }
+
+    @Test
     fun deduplicatesEvidence() {
         val text = """
             /home/user/projects/demo/README.md
